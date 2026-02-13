@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab3 -- Exercise 1</title>
+</head>
+<body>
+  <h1>JavaScript Lab Exercise 1</h1>
+
+  <script>
+    // Exercise 1A: Variable Declaration
+    var v = "I am var";
+    let l = 10;
+    const c = 99;
+
+    console.log("Initial values:", v, l, c);
+
+    // Change let
+    l = 20;
+    console.log("Updated let:", l);
+
+    // Try to reassign const (will error)
+    try {
+      c = 100;
+    } catch (err) {
+      console.log("Error: cannot reassign const");
+    }
+
+    // Exercise 1B: String Operations
+    let string1 = "Hello, World!";
+    let string2 = "JavaScript is fun!";
+
+    console.log("Length of string1:", string1.length);
+
+    let combined = string1 + " " + string2;
+    console.log("Concatenation:", combined);
+
+    let string3 = string2.replace("fun", "awesome");
+    console.log("string3:", string3);
+
+    // Exercise 1C: String Templates
+    let name = "Alice";
+    let age = 25;
+
+    let templateStr = `My name is ${name} and I am ${age} years old`;
+    console.log(templateStr);
+
+    // Exercise 1D: Iteration
+    const students = ["Alice", "Tom", "Charlie"];
+    const ages = [19, 21, 20];
+
+    for (let i = 0; i < students.length; i++) {
+      let studentInfo = `My name is ${students[i]} and I am ${ages[i]} years old`;
+      console.log(studentInfo);
+    }
+
+    // Exercise 1E: Working with Dates
+    const now = new Date();
+
+    console.log("Full date (en-CA):", now.toLocaleDateString("en-CA"));
+    console.log("Full date (en-US):", now.toLocaleDateString("en-US"));
+
+    const year = now.getFullYear();
+    const month = now.getMonth(); // 0=Jan, 1=Feb, ...
+    const weekday = now.toLocaleDateString("en-CA", { weekday: "long" });
+
+    console.log("Year:", year);
+    console.log("Month number (0-indexed):", month);
+    console.log("Day of week:", weekday);
+
+    let season = "";
+    if (month === 11 || month === 0 || month === 1) season = "Winter";
+    else if (month === 2 || month === 3 || month === 4) season = "Spring";
+    else if (month === 5 || month === 6 || month === 7) season = "Summer";
+    else season = "Fall";
+
+    console.log("Season:", season);
+  </script>
+</body>
+</html>

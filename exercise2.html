@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab3 -- Exercise 2</title>
+</head>
+<body>
+  <h1>JavaScript Lab Exercise 2</h1>
+
+  <script>
+    // Exercise 2A: Declaring Functions
+    function add(a, b) {
+      return a + b;
+    }
+
+    function subtract(a, b) {
+      return a - b;
+    }
+
+    console.log("2A add(7,3):", add(7, 3));
+    console.log("2A subtract(7,3):", subtract(7, 3));
+
+    // Exercise 2B: Default Parameters (comment out previous versions)
+    /*
+    function add(a, b) { return a + b; }
+    function subtract(a, b) { return a - b; }
+    */
+
+    function addDefault(a, b = 5) {
+      return a + b;
+    }
+
+    function subtractDefault(a, b = 5) {
+      return a - b;
+    }
+
+    console.log("2B addDefault(10):", addDefault(10));
+    console.log("2B addDefault(10,2):", addDefault(10, 2));
+    console.log("2B subtractDefault(10):", subtractDefault(10));
+    console.log("2B subtractDefault(10,2):", subtractDefault(10, 2));
+
+    // Exercise 2C: Arrow Functions (comment out 2B implementations)
+    /*
+    function addDefault(a, b = 5) { return a + b; }
+    function subtractDefault(a, b = 5) { return a - b; }
+    */
+
+    const addArrow = (a, b) => a + b;
+    const subtractArrow = (a, b) => a - b;
+    const multiply = (a, b) => a * b;
+    const divide = (a, b) => {
+      if (b === 0) {
+        console.log("Error: division by zero");
+        return null;
+      }
+      return a / b;
+    };
+
+    console.log("2C addArrow(8,2):", addArrow(8, 2));
+    console.log("2C subtractArrow(8,2):", subtractArrow(8, 2));
+    console.log("2C multiply(8,2):", multiply(8, 2));
+    console.log("2C divide(8,2):", divide(8, 2));
+    console.log("2C divide(8,0):", divide(8, 0));
+
+    // Exercise 2D: Callback Functions
+    function calculator(num1, num2, operation) {
+      return operation(num1, num2);
+    }
+
+    console.log("2D calculator(6,4, addArrow):", calculator(6, 4, addArrow));
+    console.log("2D calculator(10,2, divide):", calculator(10, 2, divide));
+  </script>
+</body>
+</html>
